@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR" style="color-scheme: light;">
+<head>
+<meta charset="utf-8"/>
+<meta name="robots" content="noindex,nofollow"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Pequi · Comparativo de Relatórios</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23ff5a08' stroke-width='4'/%3E%3C/svg%3E"/>
+<style>
+@font-face{font-family:'Universal Sans Display';src:url('fonts/USDisplay-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Universal Sans Display';src:url('fonts/USDisplay-550.woff2') format('woff2');font-weight:500 600;font-display:swap}
+@font-face{font-family:'Universal Sans';src:url('fonts/USText-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Universal Sans';src:url('fonts/USText-550.woff2') format('woff2');font-weight:500 600;font-display:swap}
+@font-face{font-family:'Geist Mono';src:url('fonts/GeistMono-Var.woff2') format('woff2');font-weight:100 900;font-display:swap}
+
+:root{
+  --jet:0 0% 4%;--umbra:221 12% 14%;--ink:213 11% 16%;--fog:216 4% 51%;
+  --pewter:213 12% 70%;--dove:222 19% 86%;--nimbus:228 21.74% 95.49%;
+  --ivory:40 18% 97%;--white:0 0% 100%;--sunset:22 100% 51.6%;--dawn:37 100% 76%;
+  --breeze:214 48.9% 73.9%;--success:142 71% 45%;--warning:45 93% 47%;--error:0 84% 60%;
+  --background:var(--white);--foreground:var(--jet);--card:var(--ivory);
+  --border:var(--dove);--primary:var(--jet);--secondary:var(--fog);--accent:var(--sunset);
+  --site-header-h:4rem;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--site-header-h) + 1rem)}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none !important}}
+body{
+  background:hsl(var(--background));color:hsl(var(--foreground));
+  font:400 16px/26px 'Universal Sans',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.container{width:100%;max-width:80rem;margin:0 auto;padding:0 1rem}
+@media (min-width:1024px){.container{padding:0 1.5rem}}
+.prose{max-width:46rem}
+.prose p{margin-bottom:1rem}
+.prose p:last-child{margin-bottom:0}
+strong{font-weight:600}
+
+/* header */
+.site-header{
+  position:fixed;top:0;left:0;right:0;z-index:50;height:var(--site-header-h);
+  background:hsl(var(--background)/.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid hsl(var(--border)/.5);
+}
+.site-header .container{height:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:baseline;gap:.65rem;text-decoration:none}
+.brand b{font:500 15px/1 'Universal Sans Display',sans-serif;letter-spacing:.01em}
+.brand span{font:500 10px/15px 'Geist Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:hsl(var(--secondary))}
+.header-badge{
+  font:500 10px/15px 'Geist Mono',monospace;text-transform:uppercase;letter-spacing:.08em;
+  color:hsl(var(--accent));border:1px solid hsl(var(--sunset)/.45);
+  border-radius:9999px;padding:.3rem .7rem;white-space:nowrap;
+}
+
+/* hero */
+.hero{padding:calc(var(--site-header-h) + 4.5rem) 0 4rem}
+.pill{
+  display:inline-flex;align-items:center;gap:.5rem;
+  border:1px solid hsl(var(--primary)/.08);border-radius:9999px;
+  padding:.35rem .9rem;font:500 13px/20px 'Universal Sans',sans-serif;color:hsl(var(--secondary));
+  background:hsl(var(--background)/.6);backdrop-filter:blur(4px);
+}
+.pill .dot{width:6px;height:6px;border-radius:9999px;background:hsl(var(--accent))}
+h1{
+  font:500 clamp(2.4rem,6vw,3.75rem)/1.02 'Universal Sans Display',sans-serif;
+  letter-spacing:-.02em;text-wrap:balance;margin:1.4rem 0 1.2rem;
+}
+h1 .accent{
+  background-image:linear-gradient(90deg,hsl(var(--sunset)),hsl(var(--dawn)));
+  background-repeat:no-repeat;background-size:100% 3px;background-position:0 96%;
+  padding-bottom:.06em;
+}
+.lede{font:400 18px/29px 'Universal Sans',sans-serif;color:hsl(var(--ink));max-width:46rem}
+.hero-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.8rem}
+.pill-link{
+  display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;
+  border:1px solid hsl(var(--primary)/.1);border-radius:9999px;padding:.32rem .8rem;
+  font:500 12px/18px 'Universal Sans',sans-serif;color:hsl(var(--ink));
+  transition:border-color .15s,background-color .15s;
+}
+.pill-link:hover{border-color:hsl(var(--primary)/.3);background:hsl(var(--card))}
+.pill-link .n{font:500 10px/1 'Geist Mono',monospace;color:hsl(var(--accent))}
+
+/* stats band */
+.stats{
+  border-top:1px solid hsl(var(--border));border-bottom:1px solid hsl(var(--border));
+  background:
+    linear-gradient(hsl(var(--border)/.35) 1px,transparent 1px),
+    linear-gradient(90deg,hsl(var(--border)/.35) 1px,transparent 1px);
+  background-size:80px 80px;
+}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media (min-width:768px){.stats-grid{grid-template-columns:repeat(4,1fr)}}
+.stat{padding:2rem 1.25rem;border-right:1px solid hsl(var(--border)/.5)}
+.stat:last-child{border-right:none}
+@media (max-width:767px){.stat:nth-child(2){border-right:none}.stat:nth-child(-n+2){border-bottom:1px solid hsl(var(--border)/.5)}}
+.stat .num{font:500 clamp(1.5rem,3vw,2rem)/1.1 'Geist Mono',monospace;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .cap{font:400 13px/21px 'Universal Sans',sans-serif;color:hsl(var(--secondary));margin-top:.4rem}
+
+/* sections */
+section{padding:4rem 0;border-top:1px solid hsl(var(--border))}
+section:first-of-type{border-top:none}
+.eyebrow{
+  font:500 10px/15px 'Geist Mono',monospace;text-transform:uppercase;letter-spacing:.1em;
+  color:hsl(var(--accent));margin-bottom:.8rem;display:flex;align-items:center;gap:.6rem;
+}
+.eyebrow::after{content:"";height:1px;width:2.5rem;background:hsl(var(--sunset)/.45)}
+h2{
+  font:500 clamp(1.6rem,3vw,1.875rem)/1.2 'Universal Sans Display',sans-serif;
+  letter-spacing:-.015em;text-wrap:balance;margin-bottom:1.4rem;
+}
+h2 + .prose{margin-top:0}
+
+/* tables */
+.table-wrap{overflow-x:auto;border:1px solid hsl(var(--border));border-radius:1rem;background:hsl(var(--background))}
+table{border-collapse:collapse;width:100%;font:400 13px/21px 'Universal Sans',sans-serif}
+th{
+  font:500 10px/15px 'Geist Mono',monospace;text-transform:uppercase;letter-spacing:.07em;
+  color:hsl(var(--secondary));text-align:left;padding:.8rem .9rem;
+  border-bottom:1px solid hsl(var(--border));background:hsl(var(--card));white-space:nowrap;
+}
+td{padding:.65rem .9rem;border-bottom:1px solid hsl(var(--border)/.5);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr{transition:background-color .15s}
+tbody tr:hover{background:hsl(var(--card)/.6)}
+td.mono,th.mono{font-family:'Geist Mono',monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.absent{color:hsl(var(--pewter))}
+.hit{font-weight:600}
+.matrix{min-width:1180px}
+.matrix td:first-child,.matrix th:first-child{
+  position:sticky;left:0;background:hsl(var(--background));
+  border-right:1px solid hsl(var(--border)/.5);font-weight:500;min-width:11rem;
+}
+.matrix th:first-child{background:hsl(var(--card))}
+.matrix tbody tr:hover td:first-child{background:hsl(var(--ivory))}
+.legend{font:400 13px/21px 'Universal Sans',sans-serif;color:hsl(var(--secondary));margin:.8rem 0 1.2rem}
+
+/* cards */
+.card{background:hsl(var(--card));border:1px solid hsl(var(--border)/.6);border-radius:1rem;padding:2rem}
+.card + .card{margin-top:1rem}
+.card h3{font:500 20px/28px 'Universal Sans Display',sans-serif;letter-spacing:-.01em;margin-bottom:.7rem;text-wrap:balance}
+.card .prose{max-width:none}
+.fail-badge{
+  display:inline-flex;align-items:center;gap:.5rem;margin-bottom:.9rem;
+  font:500 10px/15px 'Geist Mono',monospace;text-transform:uppercase;letter-spacing:.08em;
+  color:hsl(var(--accent));border:1px solid hsl(var(--sunset)/.45);border-radius:9999px;padding:.28rem .65rem;
+}
+.check-list{list-style:none}
+.check-list li{
+  display:flex;gap:.8rem;padding:1rem 0;border-top:1px dashed hsl(var(--border));
+  font:400 15px/24px 'Universal Sans',sans-serif;
+}
+.check-list li:first-child{border-top:none;padding-top:0}
+.check-list li:last-child{padding-bottom:0}
+.check-list .ic{flex:none;width:1.3rem;height:1.3rem;border-radius:9999px;display:flex;align-items:center;justify-content:center;margin-top:.15rem}
+.ic.ok{background:hsl(var(--success)/.12);color:hsl(var(--success))}
+.ic.warn{background:hsl(var(--error)/.1);color:hsl(var(--error))}
+.ic svg{width:.75rem;height:.75rem}
+.num-chip{
+  flex:none;width:1.5rem;height:1.5rem;border-radius:9999px;margin-top:.1rem;
+  border:1px solid hsl(var(--sunset)/.45);color:hsl(var(--accent));
+  font:500 11px/1 'Geist Mono',monospace;display:flex;align-items:center;justify-content:center;
+}
+
+/* footer */
+footer{border-top:1px solid hsl(var(--border));padding:2.5rem 0;margin-top:2rem}
+footer .container{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+footer p{font:400 13px/21px 'Universal Sans',sans-serif;color:hsl(var(--secondary))}
+footer .mono{font:500 10px/15px 'Geist Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:hsl(var(--pewter))}
+
+:focus-visible{outline:2px solid hsl(var(--accent));outline-offset:2px;border-radius:.25rem}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="#top"><b>GOLAN AI</b><span>comparativo de relatórios</span></a>
+    <span class="header-badge">uso interno</span>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="container">
+    <span class="pill"><span class="dot"></span>8 documentos · 1 CNPJ · corte ago/2026</span>
+    <h1>Comparativo de relatórios: <span class="accent">Metais Pequi</span></h1>
+    <p class="lede">Indústria e Comércio de Metais Pequi Ltda, CNPJ 06.192.781/0001-40, fundição de metais não ferrosos em Pequi/MG, ativa desde 2004, capital social de R$ 1 milhão. Cinco fontes de mercado e as três gerações do dossiê investigativo do Golan, lidas lado a lado no contexto da recuperação de um crédito de R$ 2 milhões com título protestado para fim falimentar.</p>
+    <nav class="hero-nav" aria-label="Seções">
+      <a class="pill-link" href="#resumo"><span class="n">01</span>Resumo</a>
+      <a class="pill-link" href="#matriz"><span class="n">02</span>Matriz de cobertura</a>
+      <a class="pill-link" href="#falhas"><span class="n">03</span>Falhas do Golan</a>
+      <a class="pill-link" href="#forcas"><span class="n">04</span>Onde o Golan ganha</a>
+      <a class="pill-link" href="#versoes"><span class="n">05</span>As três versões</a>
+      <a class="pill-link" href="#divergencias"><span class="n">06</span>Agregadores divergem</a>
+      <a class="pill-link" href="#mudancas"><span class="n">07</span>O que mudar</a>
+    </nav>
+  </div>
+</div>
+
+<div class="stats" role="group" aria-label="Números do caso">
+  <div class="container stats-grid">
+    <div class="stat"><div class="num">R$ 54,3 mi</div><div class="cap">em dívidas anotadas no Serasa (PEFIN + protestos)</div></div>
+    <div class="stat"><div class="num">R$ 35,7 mi</div><div class="cap">em 11 protestos na Cenprot, em 6 estados</div></div>
+    <div class="stat"><div class="num">79</div><div class="cap">processos judiciais no Vadu (R$ 685 mi envolvidos)</div></div>
+    <div class="stat"><div class="num">490</div><div class="cap">consultas ao CNPJ em 13 meses, quase todas de FIDCs</div></div>
+  </div>
+</div>
+
+<section id="documentos">
+  <div class="container">
+    <div class="eyebrow">documentos comparados</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Documento</th><th>Tipo</th><th class="mono">Data</th><th class="mono">Páginas</th></tr></thead>
+        <tbody>
+          <tr><td>Serasa Concentre</td><td>birô de crédito</td><td class="mono">04/08/2026</td><td class="mono">2</td></tr>
+          <tr><td>Serasa Concentre Completo</td><td>birô de crédito</td><td class="mono">04/08/2026</td><td class="mono">12</td></tr>
+          <tr><td>Cenprot (pesquisaprotesto)</td><td>central de protestos</td><td class="mono">04/08/2026</td><td class="mono">3</td></tr>
+          <tr><td>Allcheck CNPJ</td><td>agregador cadastral</td><td class="mono">04/08/2026</td><td class="mono">1</td></tr>
+          <tr><td>Vadu Relatório Completo</td><td>agregador de dados</td><td class="mono">04/08/2026</td><td class="mono">63</td></tr>
+          <tr><td>Dossiê Golan (v1, primeira skill)</td><td>agent investigativo</td><td class="mono">04/08/2026</td><td class="mono">29</td></tr>
+          <tr><td>Dossiê Golan (skill antiga)</td><td>agent investigativo</td><td class="mono">12/08/2026</td><td class="mono">81</td></tr>
+          <tr><td>Dossiê Golan (skill nova)</td><td>agent investigativo</td><td class="mono">12/08/2026</td><td class="mono">88</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="resumo">
+  <div class="container">
+    <div class="eyebrow">01 · resumo</div>
+    <h2>O resumo que importa</h2>
+    <div class="prose">
+      <p>Quando as oito fontes são lidas juntas, o retrato da Pequi é este: registrada como <strong>DEFAULT</strong> no Serasa, com <strong>R$ 54,3 milhões</strong> em dívidas anotadas (26 registros de PEFIN somando R$ 18,7 milhões, quase todos com FIDCs, mais 7 protestos somando R$ 35,5 milhões), um cheque devolvido pelo Banco do Brasil em 30/06/2026, limite de crédito sugerido de R$ 981 e <strong>490 consultas ao CNPJ em 13 meses</strong>, feitas quase só por FIDCs, securitizadoras e factorings. O Vadu ainda soma <strong>79 processos judiciais</strong> contra a empresa e <strong>12 ações penais recentes</strong> no CPF do administrador. A Cenprot mostra que os protestos estão espalhados por <strong>filiais em 6 estados</strong>, incluindo um de R$ 29,9 milhões em Ananindeua/PA.</p>
+      <p>Os três dossiês do Golan não viram nada do parágrafo acima. A versão nova fecha com a tese de "estresse com operação em marcha, não insolvência ou esvaziamento provados", que é exatamente o oposto do que o Serasa documenta. O dossiê é muito superior aos agregadores em investigação societária, penal e em plano de ação jurídico, mas a camada de birô, que custa uma consulta, derrubaria ou confirmaria a tese central em minutos.</p>
+    </div>
+  </div>
+</section>
+
+<section id="matriz">
+  <div class="container">
+    <div class="eyebrow">02 · cobertura</div>
+    <h2>Matriz de cobertura</h2>
+    <p class="legend">Valor ou "sim" indica dado presente e utilizável · <strong>negrito</strong> marca a fonte mais forte da linha · "–" indica ausência.</p>
+    <div class="table-wrap">
+      <table class="matrix">
+        <thead><tr><th>Categoria</th><th>Serasa</th><th>Cenprot</th><th>Allcheck</th><th>Vadu</th><th>Golan v1</th><th>Golan antiga</th><th>Golan nova</th></tr></thead>
+        <tbody>
+          <tr><td>Cadastro e filiais</td><td>parcial</td><td class="absent">–</td><td>sim (cartão CNPJ)</td><td>sim + histórico de alterações</td><td class="hit">13 estab. c/ datas de baixa</td><td>13 estab. (5 baixados)</td><td>8 estab. ativos</td></tr>
+          <tr><td>QSA atual</td><td>sim, c/ anotações</td><td class="absent">–</td><td>sim</td><td>sim</td><td>sim (CPFs completos em anexo)</td><td>sim</td><td>parcial (sem CPF/sobrenome)</td></tr>
+          <tr><td>QSA histórico</td><td class="absent">–</td><td class="absent">–</td><td class="hit">sim, desde 2004 (7 registros)</td><td>parcial (2018-2022)</td><td class="absent">–</td><td class="absent">–</td><td class="absent">–</td></tr>
+          <tr><td>Grupo econômico</td><td>4 empresas</td><td class="absent">–</td><td class="absent">–</td><td>10 CNPJs nível 2</td><td>8 PJs + 11 arestas</td><td class="hit">6 PJs + satélites + clusters</td><td>6 PJs + grafo 80 nós</td></tr>
+          <tr><td>Score / limite</td><td class="hit">DEFAULT, R$ 981</td><td class="absent">–</td><td class="absent">–</td><td>– (declara não ter)</td><td class="absent">–</td><td class="absent">–</td><td class="absent">–</td></tr>
+          <tr><td>PEFIN / dívidas</td><td class="hit">26 reg / R$ 18,7 mi</td><td class="absent">–</td><td class="absent">–</td><td>zero apontamentos</td><td class="absent">–</td><td class="absent">–</td><td class="absent">–</td></tr>
+          <tr><td>Protestos</td><td>7 / R$ 35,5 mi</td><td class="hit">11 / R$ 35,7 mi, 6 UFs</td><td class="absent">–</td><td>1 / R$ 873,88</td><td>– (bloqueio 401)</td><td>– (erro 602)</td><td>só "informado pelo credor"</td></tr>
+          <tr><td>Cheques sem fundo</td><td class="hit">1 (CCF 30/06/2026)</td><td class="absent">–</td><td class="absent">–</td><td class="absent">–</td><td class="absent">–</td><td class="absent">–</td><td class="absent">–</td></tr>
+          <tr><td>Processos da empresa</td><td>"sem registros" (errado)</td><td class="absent">–</td><td class="absent">–</td><td class="hit">79 / R$ 685 mi</td><td>9 CNJs completos, sem valores</td><td>41 (DJEN, sem valores)</td><td>21 (DJEN, sem valores)</td></tr>
+          <tr><td>Processos/anotações dos sócios</td><td>Carlos: 31 anot. / R$ 21,4 mi; VOAR: 7 / R$ 7,3 mi</td><td class="absent">–</td><td class="absent">–</td><td>Carlos: 28 proc. / R$ 34 mi, <strong>12 penais</strong></td><td class="hit">acórdãos CCMG: Rodrigo gestor de fato</td><td>penais detalhados c/ números</td><td>penais truncados</td></tr>
+          <tr><td>Fiscal (PGFN, CNDs)</td><td>sem ocorrências</td><td class="absent">–</td><td class="absent">–</td><td>certidões negativas anexas</td><td>– (CNDs não emitidas)</td><td class="hit">R$ 3,4 mi no grupo, por inscrição</td><td>R$ 70 mil (só Pequi)</td></tr>
+          <tr><td>Consultas ao CNPJ</td><td class="hit">490 em 13 meses</td><td class="absent">–</td><td>1 (rede própria)</td><td class="absent">–</td><td class="absent">–</td><td class="absent">–</td><td class="absent">–</td></tr>
+          <tr><td>Faturamento / balanço</td><td>balanço 2023 + estimativas</td><td class="absent">–</td><td class="absent">–</td><td class="hit">real mensal 2023-2025</td><td class="absent">–</td><td>proxy (site, regime)</td><td>proxy</td></tr>
+          <tr><td>Comportamento de pagamento</td><td class="hit">98% pontual, R$ 50-70 mi/ano</td><td class="absent">–</td><td>1 ref. bancária de 2009</td><td>dashboard de recebíveis</td><td class="absent">–</td><td>indireto (execuções)</td><td class="absent">–</td></tr>
+          <tr><td>Bens (imóveis, veículos, aeronaves)</td><td class="absent">–</td><td class="absent">–</td><td class="absent">–</td><td>aeronaves: zero</td><td>0 matrículas; bens noticiados não atribuídos</td><td class="hit">7 placas via DOU + kit cartórios</td><td>0 matrículas, serventias mapeadas</td></tr>
+          <tr><td>Mídia e reputação</td><td class="absent">–</td><td class="absent">–</td><td class="absent">–</td><td>fachada 360º</td><td class="hit">Fantástico 2021 + Falso FIDC 2025</td><td>– (busca indisponível)</td><td class="absent">–</td></tr>
+          <tr><td>Sanções e compliance</td><td class="absent">–</td><td class="absent">–</td><td class="absent">–</td><td>sim (OFAC, ONU, CEIS, PEP, tráb. escravo)</td><td>sim (8 certidões TCU/CGU)</td><td>sim</td><td>sim</td></tr>
+          <tr><td>Análise e plano de ação</td><td>recomendações genéricas</td><td class="absent">–</td><td class="absent">–</td><td class="absent">–</td><td>veredito 3 camadas + rota de constrição</td><td class="hit">P0/P1/P2 + minutas</td><td class="hit">hipóteses + red-team + rota jurídica</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="falhas">
+  <div class="container">
+    <div class="eyebrow">03 · pontos de falha</div>
+    <h2>Onde o Golan falha, ordenado por dano à investigação</h2>
+
+    <div class="card">
+      <span class="fail-badge">falha 1</span>
+      <h3>Sem birô, o veredito saiu errado</h3>
+      <div class="prose">
+        <p>As três versões declaram a lacuna de birô ("Serasa/Boa Vista/Vadu não acessados") e mesmo assim escrevem conclusão de solvência. A nova afirma que insolvência e esvaziamento "não estão provados", enquanto o Serasa, consultado 8 dias antes, mostrava DEFAULT, R$ 54,3 milhões anotados, limite recomendado de R$ 0 e um cheque devolvido. Para um credor decidindo entre executar e pedir falência, essa diferença muda a estratégia inteira. O ponto agrava porque os PDFs de birô existiam do lado do cliente: a skill deveria exigi-los no briefing ou tratar a tese como indefinida, sem pender para o lado benigno.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="fail-badge">falha 2</span>
+      <h3>Protestos: a diligência central do caso ficou vazia</h3>
+      <div class="prose">
+        <p>O mandato era recuperar um crédito com título protestado para fim falimentar, então protesto era o dado número um. A Cenprot, consultada pela raiz do CNPJ, devolve 11 títulos protestados somando R$ 35,7 milhões em 6 estados, quase todos contra filiais (o maior, R$ 29,9 milhões, contra a filial de Ananindeua/PA). As três versões falharam de três jeitos diferentes: a v1 recebeu um bloqueio 401 no CENPROT e parou, a antiga tentou via InfoSimples, recebeu "code 602" e a categoria morreu ali, e a nova nem tentou, registrando apenas "1 protesto informado pelo credor". Nenhuma das três conferiu sequer o protesto do próprio cliente, e em nenhuma rodada existiu plano B para a rota que falhou. Dois desdobramentos práticos se perderam: a prova documental de corrida de credores (relevante para a via falimentar) e a lição de que a busca precisa ser pela raiz do CNPJ, porque protesto de filial não aparece na consulta da matriz.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="fail-badge">falha 3</span>
+      <h3>QSA histórico: a resposta da hipótese central estava num birô cadastral</h3>
+      <div class="prose">
+        <p>A hipótese que orientou os três dossiês era Rodrigo Leonardo de Lima Alcantara como dono de fato da Pequi. O Allcheck, que é o relatório mais raso do lote, traz no QSA histórico o registro de <strong>Rodrigo como administrador formal da Pequi a partir de 27/01/2022</strong>, no mesmo ato societário que colocou a VOAR como sócia, saindo do cargo quando Carlos assumiu em 21/03/2022. A aresta formal que o dossiê procurou por centenas de páginas estava documentada num relatório cadastral básico, e ainda rende leitura investigativa: Rodrigo entrou e saiu em dois meses, deixando o pai de 71 anos como rosto formal. O dado merece confirmação na Junta, mas deveria estar no baseline. O Allcheck também lista os sócios anteriores a 2022 (Eginaldo, Cleuton, Celio), úteis para mapear a origem da empresa.</p>
+        <p>O detalhe que piora o quadro: a investigação andou para trás nessa pergunta. A v1 classificou a hipótese como "circunstancial forte", apoiada nos acórdãos 24.699 e 24.700 do Conselho de Contribuintes de MG (que autuaram a Império com Rodrigo e Alexandro como coobrigados, reconhecendo Alexandro como interposto remunerado) e na ata de 11/04/2025 em que Rodrigo aparece como secretário. As versões seguintes perderam esses acórdãos: a antiga concluiu "nenhuma aresta pública direta" e a nova rebaixou para "plausível-fraca". Ou seja, a resposta regrediu de uma rodada para a outra porque nenhuma versão herdou os achados da anterior.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="fail-badge">falha 4</span>
+      <h3>Anotações dos sócios e da holding</h3>
+      <div class="prose">
+        <p>O Serasa Completo mostra Carlos com 31 ocorrências negativas somando R$ 21,4 milhões no CPF e a VOAR Holding com 7 ocorrências somando R$ 7,3 milhões. A skill antiga, olhando só PGFN, descreveu as holdings como limpas e usou isso na tese de segregação patrimonial. Com o dado do birô, a leitura muda: a holding também está contaminada, o que enfraquece a utilidade dela como blindagem e fortalece a desconsideração.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="fail-badge">falha 5</span>
+      <h3>Cobertura e consolidação de processos</h3>
+      <div class="prose">
+        <p>O Golan depende do DJEN, cuja janela começa em 2024, e por isso enxergou 41 processos (antiga) e 21 (nova), sem valores de causa. O Vadu cobre desde 2009 e consolida 79 processos com R$ 685 milhões envolvidos, abertos por esfera e área, mais 28 processos no CPF de Carlos. A recusa da nova em somar valores tem justificativa metodológica, mas a ausência de qualquer tabela de totais deixa o leitor sem ordem de grandeza do passivo. Em paralelo, a nova truncou os números CNJ, o que impede o advogado de puxar os autos sem retrabalho.</p>
+        <p>Falhas secundárias, em uma linha cada: as 490 consultas ao CNPJ (dado comportamental que mostra o mercado fechando as portas, com pico em ago-out/2025 e zero em ago/2026) não existem no dossiê; capacidade de pagamento ficou sem base enquanto o Vadu tem faturamento real mês a mês (R$ 25,3 mi em 2023, R$ 39 mi em 2024, R$ 37,1 mi até ago/2025); o cheque devolvido não aparece; e a busca de mídia falhou por cota da ferramenta nas versões seguintes e a categoria foi entregue vazia em vez de acionar rota alternativa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="forcas">
+  <div class="container">
+    <div class="eyebrow">04 · diferenciais</div>
+    <h2>Onde o Golan entrega o que nenhum agregador entrega</h2>
+    <div class="prose"><p>O comparativo não é de mão única. Quatro coisas que só o dossiê tem:</p></div>
+    <div class="card" style="margin-top:1.2rem">
+      <ul class="check-list">
+        <li><span class="ic ok"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7-8"/></svg></span><span><strong>Grupo econômico com profundidade real.</strong> Clusters de telefone e e-mail da Receita (um telefone compartilhado por 17 empresas, um e-mail por 12), domínios das quatro empresas registrados no CNPJ da BH Transportes, o cluster de holdings da Rua Juiz de Fora 1454 e o litisconsórcio trabalhista TRT3 0010519 com MPT reunindo o grupo inteiro no polo passivo. O Vadu lista 10 CNPJs ligados, mas sem nenhuma dessas conexões.</span></li>
+        <li><span class="ic ok"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7-8"/></svg></span><span><strong>Camada penal com narrativa.</strong> A antiga identifica e contextualiza as ações de organização criminosa e lavagem no TJRJ, a busca e apreensão com bloqueio de cotas pedida por um FIDC no TJDFT e a denúncia na TRF6, com números completos. O Vadu apenas conta "12 processos penais".</span></li>
+        <li><span class="ic ok"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7-8"/></svg></span><span><strong>Fiscal detalhado.</strong> PGFN por inscrição, com valores, datas, situação de negociação no SISPAR e percentual ajuizado, cobrindo o grupo (R$ 3,4 milhões), enquanto o Serasa resume a "sem ocorrências".</span></li>
+        <li><span class="ic ok"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7-8"/></svg></span><span><strong>Plano de ação jurídico.</strong> Diligências P0/P1/P2 com prazos, minutas prontas de SISBAJUD, RENAJUD, INFOJUD e CNIB, tabela de remédios com ônus probatório e, na nova, hipóteses testadas por red-team com rotulagem do que é documentado versus inferido. Nenhum agregador chega perto disso, e é aqui que o produto se diferencia.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="versoes">
+  <div class="container">
+    <div class="eyebrow">05 · evolução da skill</div>
+    <h2>As três versões da skill, lado a lado</h2>
+    <div class="prose">
+      <p>A trajetória v1 (29 págs) > antiga (81 págs) > nova (88 págs) não foi de acúmulo. Cada versão encontrou coisas que as outras nunca viram, e cada versão perdeu achados da anterior porque nenhuma herdou o caso.</p>
+      <p>O que cada versão achou sozinha:</p>
+    </div>
+    <div class="table-wrap" style="margin:1.2rem 0">
+      <table>
+        <thead><tr><th style="width:12rem">Versão</th><th>Achados exclusivos</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">v1 · 04/08/2026</td><td>Mídia adversa real (Fantástico jun/2021 sobre receptação de cobre e Metrópoles ago/2025 sobre a Operação Falso FIDC); acórdãos CCMG 24.699/24.700 com Rodrigo e Alexandro coobrigados; <strong>emissão privada de notas comerciais com teto de R$ 1 bilhão</strong> aprovada em 11/04/2025 a 3,5% a.m. (mil vezes o capital social); ata de 11/04/2025 com divergência entre ata e QSA; bens noticiados pela imprensa (11 imóveis, 90 veículos, helicóptero, King Air, cotas de FIDC de R$ 95 milhões); baixa simultânea de 4 filiais em 12/09/2025, dois meses depois do crédito</td></tr>
+          <tr><td class="mono">antiga · 12/08/2026</td><td>41 processos via DJEN com números completos; PGFN do grupo detalhada por inscrição (R$ 3,4 milhões); 7 placas de veículos garimpadas em editais do DOU; clusters de telefone e e-mail da Receita; 6 certidões CNDT emitidas</td></tr>
+          <tr><td class="mono">nova · 12/08/2026</td><td>Rotulagem probatória consistente por lâmina; 8 hipóteses com veredito de red-team; rota jurídica editada e legível; kit ONR preparado</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <p>O custo dessa amnésia aparece em três pontos concretos. Primeiro, a hipótese central regrediu: "circunstancial forte" na v1, "nenhuma aresta" na antiga, "plausível-fraca" na nova (detalhado na Falha 3). Segundo, uma conexão importante nunca foi feita: a v1 documentou o programa de emissão de notas comerciais de R$ 1 bilhão, e a antiga e a nova encontraram a execução da Evolut fundada justamente numa nota de crédito comercial, mas nenhuma versão tinha os dois fatos ao mesmo tempo para ligá-los. Terceiro, as versões se contradizem sobre as baixas de filiais (a v1 data 4 baixas em 12/09/2025, pós-crédito, que é o cenário mais grave; a antiga fala em baixas concentradas em 2023-2024), e ninguém percebeu o conflito.</p>
+      <p>Na comparação direta antiga versus nova, a nova ganhou em forma e perdeu em substância. Ela elimina o vazamento de jargão interno (HANDOFF, paths de workspace, erros crus de conector no meio do texto), mas os 41 processos viraram 21, os números CNJ completos viraram truncados, pessoas perderam sobrenome e CPF parcial, os 13 estabelecimentos com filiais baixadas viraram "8 ativos" sem menção às baixas, e as 7 placas desapareceram. Para o advogado que vai protocolar, a antiga tem mais material aproveitável, apesar de quase ilegível, e a v1 tem as provas de contexto (mídia, acórdãos, emissão) que nenhuma das duas carrega.</p>
+      <p>As três compartilham os mesmos defeitos de fundo: nenhum dado de birô, protesto não verificado, QSA histórico ausente e muita repetição (a antiga repete o cadastro umas 8 vezes; a nova repete o mesmo boilerplate de "lacuna" em cerca de 30 lâminas, gastando 88 páginas para umas 30 informações duras; a v1 repete as ressalvas probatórias em quase toda seção).</p>
+    </div>
+  </div>
+</section>
+
+<section id="divergencias">
+  <div class="container">
+    <div class="eyebrow">06 · fontes de mercado</div>
+    <h2>Os agregadores também divergem entre si</h2>
+    <div class="prose"><p>Vale registrar, porque define a oportunidade do produto: as fontes pagas se contradizem o tempo todo.</p></div>
+    <div class="card" style="margin-top:1.2rem">
+      <ul class="check-list">
+        <li><span class="ic warn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 3.5v6"/><path d="M8 12.4v.1"/></svg></span><span>Protestos: o Vadu (base Boa Vista) enxerga 1 protesto de R$ 873,88, o Serasa enxerga 7 somando R$ 35,5 milhões e a Cenprot, 11 somando R$ 35,7 milhões. O Serasa perde os 2 de Goiânia e o de Campina Grande, que só a consulta por raiz na Cenprot pega.</span></li>
+        <li><span class="ic warn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 3.5v6"/><path d="M8 12.4v.1"/></svg></span><span>Processos: o Serasa afirma "ações judiciais: sem registros" para a mesma empresa em que o Vadu contabiliza 79 processos.</span></li>
+        <li><span class="ic warn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 3.5v6"/><path d="M8 12.4v.1"/></svg></span><span>O Vadu declara "não existe Serasa para este cadastro" e "o CNPJ consultado não possui pontos de atenção" para uma empresa em DEFAULT.</span></li>
+        <li><span class="ic warn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 3.5v6"/><path d="M8 12.4v.1"/></svg></span><span>O próprio Serasa se contradiz: o Recomenda diz "sem indicativo de falência ou recuperação" e o Agro Score diz "recuperação judicial requerida, concedida ou deferida", com probabilidade de inadimplência de 100%.</span></li>
+        <li><span class="ic warn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 3.5v6"/><path d="M8 12.4v.1"/></svg></span><span>O Allcheck usa template de pessoa física para o CNPJ (signo, idade, óbitos) e a única referência bancária é de 2009.</span></li>
+        <li><span class="ic warn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 3.5v6"/><path d="M8 12.4v.1"/></svg></span><span>O gasto estimado do Serasa (R$ 1,46 bilhão por ano) não fecha com o faturamento real de R$ 39 milhões que o Vadu apura.</span></li>
+      </ul>
+    </div>
+    <div class="prose" style="margin-top:1.2rem">
+      <p>Nenhuma fonte sozinha conta a história certa. Um agent que ingere todas, cruza e aponta as contradições entrega algo que hoje não existe no mercado, mas para isso ele precisa primeiro consumir essas fontes em vez de declará-las como lacuna.</p>
+    </div>
+  </div>
+</section>
+
+<section id="mudancas">
+  <div class="container">
+    <div class="eyebrow">07 · recomendações</div>
+    <h2>O que mudar na skill, em ordem de prioridade</h2>
+    <div class="card">
+      <ul class="check-list">
+        <li><span class="num-chip">1</span><span><strong>Protesto vira diligência obrigatória de baseline</strong>, sempre pela raiz do CNPJ, com rota principal (Cenprot/pesquisaprotesto) e plano B quando o conector falhar. As três versões falharam nisso de três jeitos (bloqueio 401, erro 602, nem tentou) e nenhuma acionou rota alternativa.</span></li>
+        <li><span class="num-chip">2</span><span><strong>Birô entra no intake.</strong> Se o cliente tem Serasa, Vadu ou equivalente (neste caso tinha, os PDFs existem), a skill pede e consome antes de investigar. Sem birô e sem protesto verificado, o veredito de solvência sai como "indefinido", nunca como "não provado" com inclinação benigna.</span></li>
+        <li><span class="num-chip">3</span><span><strong>Memória de caso entre rodadas e versões.</strong> Cada rodada precisa herdar os achados das anteriores (ledger acumulado por CNPJ). Neste caso a hipótese central regrediu de "circunstancial forte" para "plausível-fraca", a emissão de R$ 1 bilhão nunca encontrou a execução da Evolut sobre nota comercial, e mídia, acórdãos, placas e filiais baixadas foram achados uma vez e perdidos depois.</span></li>
+        <li><span class="num-chip">4</span><span><strong>QSA histórico no baseline</strong> (Junta ou birô cadastral). Um relatório de R$ 20 teria fechado a hipótese central deste caso.</span></li>
+        <li><span class="num-chip">5</span><span><strong>Identificadores completos sempre</strong>: número CNJ inteiro, nome completo, CPF parcial. A v1 e a antiga faziam isso; a nova apagou até sobrenome, o que quebra a utilidade jurídica do documento.</span></li>
+      </ul>
+    </div>
+    <div class="prose" style="margin-top:1.2rem">
+      <p>Depois: complementar o DJEN com fonte que cubra processos anteriores a 2024 e traga valor de causa; incluir tabela única de totais (quantidade e valor de processos, dívidas e protestos por fonte); e recuperar a busca de mídia da v1 (que achou Fantástico e Metrópoles sem depender da ferramenta que estourou cota nas versões seguintes), com fallback de provedor.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>Comparativo analítico de uso interno. Não é certidão, auditoria nem parecer jurídico; os dados refletem os documentos-fonte nas datas indicadas.</p>
+    <span class="mono">golan ai · atualizado em 13/08/2026</span>
+  </div>
+</footer>
+
+</body>
+</html>
